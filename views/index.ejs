@@ -1,0 +1,14 @@
+<section class="artists-ideas" id="ideas-cards">
+
+    <div class="swiper-container swiper">
+      <div class="swiper-wrapper">
+        <% data.forEach(idea => { %>
+          <div class="swiper-slide"><%= idea.idea %></div>
+        <% }) %>
+      </div>
+      <!-- <div class="swiper-pagination"></div>
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div> -->
+      
+    </div>
+</section>

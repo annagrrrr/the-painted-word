@@ -1,0 +1,157 @@
+@import url('https://fonts.googleapis.com/css2?family=Jersey+20&family=Liter&family=Rubik:ital,wght@0,300..900;1,300..900&family=VT323&display=swap');
+:root {
+  --black: #191919;
+  --white: #D7D7D7;
+}
+
+html {
+  box-sizing: border-box;
+  font-size: 16px;
+  font-family: "VT323", monospace;
+}
+
+*, *:before, *:after {
+  box-sizing: inherit;
+}
+
+body, h1, h2, h3, h4, h5, h6, p, ol, ul {
+  margin: 0;
+  padding: 0;
+  font-weight: normal;
+}
+
+ol, ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.header {
+    width: 100vw;
+}
+
+.rounded-border {
+  border: 1px solid var(--white);
+  padding: 0.4rem;
+  border-radius: 5px;
+}
+
+.underline {
+  text-decoration: underline;
+  color: var(--white);
+}
+
+.header-nav {
+    background-color: var(--black);
+    padding: 10px;
+}
+
+.header-list {
+  font-size: 1.3rem;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 50px;
+    list-style: none;
+    padding: 0px 50px;
+}
+
+.header-list a {
+  text-decoration: none;
+  color: var(--white);
+  text-transform: lowercase;
+}
+
+.header-list li {
+  transition: all 0.2s ease;
+  margin: 0 40px;
+}
+
+.header-list li:hover {
+  opacity: 0.8;
+}
+
+.header-list-artists-a:hover span,
+.header-list-writers-a:hover span,
+.header-list-about-a:hover span {
+  animation: blink-text 1s step-end infinite;
+}
+
+.header-list .header-list-profile {
+    margin-left: auto;
+}
+
+.header-list-profile-icon {
+    width: 40px;
+}
+
+.header-list-header {
+  color: var(--white);
+}
+
+.typewriter {
+  display: flex;
+  justify-content: center;
+}
+
+.typewriter p {
+  font-size: 1.4rem;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid var(--white);
+  animation: typing 3s steps(16) forwards,
+  blink 1s step-end infinite;
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
+}
+
+@keyframes blink-text {
+  50% {
+    color: transparent;
+  }
+}
+
+@keyframes shrink-grow {
+  0% {
+    scale: 1;
+  }
+
+  50% {
+    scale: 0.97;
+  }
+
+  100% {
+    scale: 1;
+  }
+}
+
+.swiper-container { 
+  height: 300px;
+  width: 100%;
+}
+
+.swiper-slide {
+  text-align: center;
+  font-size: 1rem;
+  background-color: var(--black);
+  color: var(--white);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
