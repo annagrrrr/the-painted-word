@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
     new Swiper('.swiper-container', {
-        effect: "cards",
+        effect: "fade",
         speed: 1300,
         // pagination: {
         //     el: '.swiper-pagination',
