@@ -119,19 +119,36 @@ img {
   color: var(--white);
 }
 
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 4rem;
+  margin: 2rem;
+  height: 70%;
+  justify-content: center;
+  justify-items: center;
+  align-items: center;
+  text-align: center;
+  background-color: var(--light-gray);
+  border: 2px solid var(--black);
+  box-shadow: 0 0 7px #000;
+}
+
 .header-nav {
-    background-color: var(--black);
-    padding: 10px;
+  background-color: var(--black);
+  padding: 10px;
 }
 
 .header-list {
   font-size: 1.3rem;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 50px;
-    list-style: none;
-    padding: 0px 50px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
 }
 
 .header-list a {
@@ -142,7 +159,8 @@ img {
 
 .header-list li {
   transition: all 0.2s ease;
-  margin: 0 40px;
+  /* margin: 0 40px; */
+  flex-shrink: 1;
 }
 
 .header-list li:hover {
@@ -157,9 +175,9 @@ img {
   animation: glitch 0.3s infinite;
 }
 
-.header-list .header-list-profile {
+/* .header-list .header-list-profile {
     margin-left: auto;
-}
+} */
 
 .header-list-profile-icon {
     width: 40px;
@@ -205,20 +223,10 @@ img {
   justify-items: center;
 }
 
-
 .idea-card {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  padding: 4rem;
-  margin: 2rem;
-  height: 70%;
-  width: 90%;
-  justify-content: center;
-  justify-items: center;
-  align-items: center;
-  background-color: var(--light-gray);
-  border: 2px solid var(--black);
+  min-width: 95%;
+  min-height: 90%;
+  max-height: 90%;
 }
 
 .idea-card-idea {

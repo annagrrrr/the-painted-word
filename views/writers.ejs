@@ -1,0 +1,14 @@
+<section class="writers-ideas">
+  <div class="idea-card-wrapper">
+    <div class="idea-card card">
+      <p id="idea-card-idea" class="idea-card-idea"><%= data.idea %></p>
+      <div class="idea-card-inside-wrapper display-flex-row">
+        <p>category: </p><p id="idea-card-category" class="idea-card-category"><%= data.category %></p>
+      </div>
+      <div class="idea-card-inside-wrapper display-flex-row">
+        <p>tags: </p><p id="idea-card-tags" class="idea-card-tags"><%= Array.isArray(data.tags) ? data.tags.join(', ') : 'No tags' %></p>
+      </div>
+      <button id="generate-writers-idea-btn" class="y2k-btn">generate!</button>
+    </div>
+  </div>
+</section>
