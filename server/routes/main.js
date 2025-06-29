@@ -42,6 +42,9 @@ router.get('/about', (req, res) => {
     res.render('about');
 });
 
+router.get('/submit', (req, res) => {
+    res.render('submit');
+});
 
 router.get('/random-idea-artists', async (req, res) => {
     try {
