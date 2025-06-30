@@ -249,7 +249,8 @@ select {
 .idea-submit-card {
   align-items: center;
   margin: 3rem auto;
-  max-width: max-content;
+  width: fit-content;
+  max-width: 90%;
 }
 
 .idea-form {

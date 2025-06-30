@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= locals.title %></title>
+    <meta name="description" content="<%= locals.description %>">
+    <link rel="stylesheet" href="/css/style.css">
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@yaireo/tagify"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.polyfills.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.css" rel="stylesheet" type="text/css" />
+    <script type="text/javascript" defer src="/js/script.js"></script>
+    <script type="text/javascript" defer src="/js/generate-idea.js"></script>
+    <script type="text/javascript" defer src="/js/submit.js"></script>
+    <script type="text/javascript" defer src="/js/input.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <%- include('../partials/header_admin.ejs') %>
+        <div class="main">
+            <%- body %>
+        </div>
+        <%- include('../partials/footer.ejs') %>
+    </div>
+
+</body>
+</html>
