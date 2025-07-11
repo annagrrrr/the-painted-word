@@ -17,18 +17,30 @@
             
             <label>
                 tags
-                <input name="tags" id="tags-input" placeholder="enter tags..." />
+                <div class="tags-wrapper">
+                    <input name="tags" id="tags-input" />
+                </div>
             </label>
-
-            <input type="email" name="email" id="email-input" placeholder="your email" />
 
             <button id="submit-btn" class="y2k-btn submit-btn">submit!</button>
             </form>
     </div>
-    <div class="gif-container">
+    <!-- <div class="gif-container">
         <img src="/img/thankyou.gif" 
         alt="thank you gif"
         title="Giphy @helloangelgirl" 
         style="display: block; margin: 0 auto; width: 178px; height: 180px;" />
+    </div> -->
+    <div class="popup" id="popup">
+        <div class="card">
+            <div class="gif-container">
+                <img src="/img/thankyou.gif" 
+                alt="thank you gif"
+                title="Giphy @helloangelgirl" 
+                style="display: block; margin: 0 auto; width: 178px; height: 180px;" />
+            </div>
+        <h2>submission sent!</h2>
+        <button id="close-popup-btn" class="y2k-btn btn">x</button>
+        </div>
     </div>
 </section>

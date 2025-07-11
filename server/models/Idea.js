@@ -19,6 +19,18 @@ const ideaSchema = new mongoose.Schema({
   createdAt: {
     type: Date,
     default: Date.now
+  },
+  isApproved: {
+    type: String,
+    enum: ['pending', 'approved', 'denied'],
+    default: 'pending'
+  },
+  author: {
+    type: String,
+    default: ''
+  },
+  publishedAt: {
+    type: Date
   }
 });
 

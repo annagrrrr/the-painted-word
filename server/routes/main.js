@@ -3,6 +3,16 @@ const router = express.Router();
 const Idea = require('../models/Idea');
 const WriterIdea = require('../models/WriterIdea');
 const Tag = require('../models/Tag');
+const User = require('../models/User');
+const jwt = require('jsonwebtoken');
+const bcrypt = require('bcrypt');
+const crypto = require('crypto');
+const { sendVerificationEmail } = require('../utils/mailer');
+const { generateVerificationCode } = require('../utils/generatecode');
+
+const jwtSecret = process.env.JWT_SECRET;
+
+const { requireAuth } = require('../middleware/auth');
 
 router.get('', async (req, res) => {
     const locals = {
@@ -10,7 +20,7 @@ router.get('', async (req, res) => {
         description: "This is an idea-generating website"
     }
     try {
-        const data = await Idea.aggregate([{ $sample: { size: 1 } }]);
+        const data = await Idea.aggregate([ { $match: { isApproved: "approved" } }, { $sample: { size: 1 } }]);
         res.render('index', { 
             locals, 
             data: data[0]
@@ -27,7 +37,7 @@ router.get('/writers', async (req, res) => {
         description: "This is an idea-generating website"
     }
     try {
-        const data = await WriterIdea.aggregate([{ $sample: { size: 1 } }]);
+        const data = await WriterIdea.aggregate([{ $match: { isApproved: "approved" } }, { $sample: { size: 1 } }]);
         res.render('writers', { 
             locals, 
             data: data[0]
@@ -42,13 +52,66 @@ router.get('/about', (req, res) => {
     res.render('about');
 });
 
-router.get('/submit', (req, res) => {
+router.get('/submit', requireAuth, (req, res) => {
     res.render('submit');
 });
 
+router.post('/submit', requireAuth, async (req, res) => {
+    try {
+        const { idea, category, tags, type } = req.body;
+
+        const parsedTags = JSON.parse(req.body.tags);
+        const tagsArray = parsedTags.map(tag => tag.value.trim().toLowerCase());
+
+        const author = req.user.username;
+        if (type === 'artist') {
+            const newIdea = new Idea({
+                idea,
+                category,
+                tags: tagsArray,
+                author
+        });
+
+        await newIdea.save();
+        } else if (type === 'writer') {
+        const newWriterIdea = new WriterIdea({
+            idea,
+            category,
+            tags: tagsArray,
+            author
+        });
+
+        await newWriterIdea.save();
+        } else {
+        return res.status(400).send('invalid submission type:(');
+        }
+
+        res.redirect('/submit');
+    } catch (error) {
+        
+    }
+})
+
+router.get('/profile', requireAuth, async (req, res) => {
+    try {
+        const username = req.user.username;
+        const artistIdeas = await Idea.find({ author: username });
+        const writerIdeas = await WriterIdea.find({ author: username });
+        res.render('profile', {
+            data: req.user,
+            artistIdeas,
+            writerIdeas
+        });
+    } catch (error) {
+        console.error(error);
+        res.status(500).send('error loading profile:(');
+    }
+});
+
+
 router.get('/random-idea-artists', async (req, res) => {
     try {
-        const randomIdea = await Idea.aggregate([{ $sample: { size: 1 } }]);
+        const randomIdea = await Idea.aggregate([{ $match: { isApproved: "approved" } }, { $sample: { size: 1 } }]);
         res.json(randomIdea[0]);
     }
     catch (err) {
@@ -58,12 +121,91 @@ router.get('/random-idea-artists', async (req, res) => {
 
 router.get('/random-idea-writers', async (req, res) => {
     try {
-        const randomIdea = await WriterIdea.aggregate([{ $sample: { size: 1 } }]);
+        const randomIdea = await WriterIdea.aggregate([{ $match: { isApproved: "approved" } }, { $sample: { size: 1 } }]);
         res.json(randomIdea[0]);
     }
     catch (err) {
         res.status(500);
     }
-})
+});
+
+router.get('/login', (req, res) => {
+    res.render('login');
+});
+
+router.post('/login', async (req, res) => {
+    try {
+
+        const { username, password } = req.body;
+        
+        const user = await User.findOne( { username } );
+        if (!user) {
+            return res.status(401).json( { message: "invalid credentials" } );
+        }
+
+        const isPasswordValid = await bcrypt.compare(password, user.password);
+
+        if(!isPasswordValid) {
+            return res.status(401).json( { message: "invalid credentials" } );
+        }
+
+        if (!user.emailVerified) {
+            return res.status(403).json({ message: "Please verify your email first." });
+        }
+        const token = jwt.sign({userId: user._id}, jwtSecret);
+        res.cookie('token', token, {httpOnly: true});
+
+        res.redirect('/submit');
+    } catch (error) {
+        console.log(error);
+        res.status(500);
+    }
+});
+
+router.post('/register', async (req, res) => {
+    try {
+        const { username, password, email } = req.body;
+        const hashedPassword = await bcrypt.hash(password, 10);
+
+        const emailCode = generateVerificationCode();;
+
+        const user = await User.create({ username, password: hashedPassword, email, emailVerified: false, emailVerificationCode: emailCode });
+        console.log('Verification code stored:', user.emailVerificationCode);
+        await sendVerificationEmail(email, emailCode);
+        res.render('verify-form', { email, error: null });
+        } catch (error) {
+            if(error.code == 11000) {
+                return res.status(409).json({ message: 'username already in use'});
+            }
+            console.log(error);
+            return res.status(500);
+        }
+});
+
+router.post('/verify-code', async (req, res) => {
+    const { email, code } = req.body;
+
+    const user = await User.findOne({ email });
+    if (!user) {
+        return res.status(400).json({ error: 'User not found' });
+    }
+
+    if (user.emailVerified) {
+        return res.status(400).json({ message: 'Email already verified' });
+    }
+
+    if (user.emailVerificationCode !== code) {
+        console.log(user.emailVerificationCode);
+        console.log(code);
+        return res.status(400).json({ error: 'Invalid code' });
+    }
+
+    user.emailVerified = true;
+    user.emailVerificationCode = undefined;
+    await user.save();
+
+    res.json({ message: 'Email verified successfully' });
+});
+
 
 module.exports = router;

@@ -246,11 +246,12 @@ select {
   font-size: 1.4rem;
 }
 
+
 .idea-submit-card {
   align-items: center;
   margin: 3rem auto;
   width: fit-content;
-  max-width: 90%;
+  max-width: 40%;
 }
 
 .idea-form {
@@ -273,12 +274,25 @@ select {
   animation: invalid-input 0.3s ease;
 }
 
-.idea-form input:focus {
+.popup {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  visibility: hidden;
+  z-index: 1000;
+}
 
+.open-popup{
+  visibility: visible;
 }
 
 .submit-btn {
   width: max-content;
+}
+
+.tagify__input:empty::before {
+    position: static;
 }
 
 @keyframes typing {
