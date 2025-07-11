@@ -2,21 +2,10 @@
     <h1>User profile</h1>
     <p><%= data.username %></p>
     <p>description</p>
+    <button id="artists-btn">artists</button>
+    <button id="writers-btn">writers</button>
     <h2>Submitted ideas:</h2>
-    <p><% artistIdeas.forEach(idea => { %>
-        <div>
-            <%= idea.idea %>
-            <p>category: <%= idea.category %></p>
-            <p>tags: <%= idea.tags.join(', ') %></p>
-            <p>Status: <%= idea.isApproved %></p>
-        </div>
-    <% }) %></p>
-    <p><% writerIdeas.forEach(idea => { %>
-        <div>
-            <%= idea.idea %>
-            <p>category: <%= idea.category %></p>
-            <p>tags: <%= idea.tags.join(', ') %></p>
-            <p>status: <%= idea.isApproved %></p>
-        </div>
-    <% }) %></p>
+    <div id="ideas-container">
+        
+    </div>
 </div>

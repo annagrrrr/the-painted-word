@@ -207,5 +207,32 @@ router.post('/verify-code', async (req, res) => {
     res.json({ message: 'Email verified successfully' });
 });
 
+router.get('/profile/filter', requireAuth, async (req, res) => {
+    const { type } = req.query;
+    const { username } = req.user;
+
+    try {
+        let ideas = [];
+        if (type === 'artist'){
+            ideas = await Idea.find({ author: username});
+            ideas = ideas.map(idea => ({ ...idea.toObject(), type: 'Artist' }));
+        } else if (type === 'writer') {
+            ideas = await WriterIdea.find({ author: username });
+            ideas = ideas.map(idea => ({ ...idea.toObject(), type: 'Writer' }));
+        } else {
+            const artistIdeas = await Idea.find({ author: username });
+            const writerIdeas = await WriterIdea.find({ author: username });
+
+            ideas = [
+                ...artistIdeas.map(idea => ({ ...idea.toObject(), type: 'Artist' })),
+                ...writerIdeas.map(idea => ({ ...idea.toObject(), type: 'Writer' }))
+            ];
+        }
+
+        res.json(ideas);
+    } catch (error) {
+        console.error(error);
+    }
+});
 
 module.exports = router;
