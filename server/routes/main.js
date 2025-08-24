@@ -9,10 +9,25 @@ const bcrypt = require('bcrypt');
 const crypto = require('crypto');
 const { sendVerificationEmail } = require('../utils/mailer');
 const { generateVerificationCode } = require('../utils/generatecode');
+const multer = require('multer');
+const path = require('path');
 
 const jwtSecret = process.env.JWT_SECRET;
 
 const { requireAuth } = require('../middleware/auth');
+
+const storage = multer.diskStorage({
+    destination: (req, file, cb) => {
+        cb(null, path.join(__dirname, '../../public/uploads'));
+    },
+    filename: (req, file, cb) => {
+        const ext = path.extname(file.originalname);
+        const filename = `${req.user._id}_${Date.now()}${ext}`;
+        cb(null, filename);
+    }
+});
+
+const upload = multer({ storage });
 
 router.get('', async (req, res) => {
     const locals = {
@@ -64,12 +79,15 @@ router.post('/submit', requireAuth, async (req, res) => {
         const tagsArray = parsedTags.map(tag => tag.value.trim().toLowerCase());
 
         const author = req.user.username;
+        const isAnonymous = req.body.isAnonymous === 'true';
         if (type === 'artist') {
+            console.log("Received isAnonymous:", isAnonymous);
             const newIdea = new Idea({
                 idea,
                 category,
                 tags: tagsArray,
-                author
+                author,
+                isAnonymous
         });
 
         await newIdea.save();
@@ -78,7 +96,8 @@ router.post('/submit', requireAuth, async (req, res) => {
             idea,
             category,
             tags: tagsArray,
-            author
+            author,
+            isAnonymous
         });
 
         await newWriterIdea.save();
@@ -97,10 +116,12 @@ router.get('/profile', requireAuth, async (req, res) => {
         const username = req.user.username;
         const artistIdeas = await Idea.find({ author: username });
         const writerIdeas = await WriterIdea.find({ author: username });
+        const ideas = [...artistIdeas, ...writerIdeas];
         res.render('profile', {
             data: req.user,
             artistIdeas,
-            writerIdeas
+            writerIdeas,
+            ideas
         });
     } catch (error) {
         console.error(error);
@@ -108,6 +129,27 @@ router.get('/profile', requireAuth, async (req, res) => {
     }
 });
 
+router.get('/u/:username', async (req, res) => {
+  const { username } = req.params;
+  try {
+    const user = await User.findOne({ username }).lean();
+    if (!user) {
+      return res.status(404).render('404', { message: 'User not found', layout: 'layouts/main' });
+    }
+
+    const artistIdeas = await Idea.find({ author: username, isApproved: 'approved' }).lean();
+    const writerIdeas = await WriterIdea.find({ author: username, isApproved: 'approved' }).lean();
+
+    res.render('public-profile', {
+      data: user,
+      artistIdeas,
+      writerIdeas
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).send('Server error');
+  }
+});
 
 router.get('/random-idea-artists', async (req, res) => {
     try {
@@ -207,7 +249,19 @@ router.post('/verify-code', async (req, res) => {
     res.json({ message: 'Email verified successfully' });
 });
 
-router.get('/profile/filter', requireAuth, async (req, res) => {
+router.post('/upload-avatar', requireAuth, upload.single('avatar'), async (req, res) => {
+    try {
+        await User.findByIdAndUpdate(req.user._id, {
+            avatar: `/uploads/${req.file.filename}`
+        });
+        res.redirect('/profile');
+    } catch (err) {
+        console.error(err);
+        res.status(500).send('Upload error');
+    }
+});
+
+router.get('/filter', requireAuth, async (req, res) => {
     const { type } = req.query;
     const { username } = req.user;
 

@@ -1,14 +1,24 @@
 <section class="writers-ideas">
+  <div class="ideas-above">
+    <button id="generate-writers-idea-btn" class="y2k-btn">generate!</button>
+    <img src="./img/filter-icon.png" class="ideas-above-filter">
+  </div>
   <div class="idea-card-wrapper">
     <div class="idea-card card">
-      <p id="idea-card-idea" class="idea-card-idea"><%= data.idea %></p>
-      <div class="idea-card-inside-wrapper display-flex-row">
-        <p>category: </p><p id="idea-card-category" class="idea-card-category"><%= data.category %></p>
+      <p id="idea-card-idea-writer" class="idea-card-idea"><%= data.idea %></p>
+      <div id="idea-card-author-wrapper-writers">
+        <% if (data.isAnonymous) { %>
+          <p>anon</p>
+        <% } else { %>
+          <p><a href="/u/<%= data.author %>" id="idea-card-author-writer"><%= data.author %></a></p>
+        <% } %>
       </div>
       <div class="idea-card-inside-wrapper display-flex-row">
-        <p>tags: </p><p id="idea-card-tags" class="idea-card-tags"><%= Array.isArray(data.tags) ? data.tags.join(', ') : 'No tags' %></p>
+        <p>category: </p><p id="idea-card-category-writer" class="idea-card-category"><%= data.category %></p>
       </div>
-      <button id="generate-writers-idea-btn" class="y2k-btn">generate!</button>
+      <div class="idea-card-inside-wrapper display-flex-row">
+        <p>tags: </p><p id="idea-card-tags-writer" class="idea-card-tags"><%= Array.isArray(data.tags) ? data.tags.join(', ') : 'No tags' %></p>
+      </div>
     </div>
   </div>
 </section>

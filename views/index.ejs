@@ -1,14 +1,38 @@
 <section class="artists-ideas">
+  <div class="ideas-above">
+    <button id="generate-btn" class="y2k-btn">generate!</button>
+    <button id="filter-main-btn"><img src="./img/filter-icon.png" class="ideas-above-filter"></button>
+  </div>
   <div class="idea-card-wrapper">
     <div class="idea-card card">
       <p id="idea-card-idea" class="idea-card-idea"><%= data.idea %></p>
+      <div id="idea-card-author-wrapper">
+        <% if (data.isAnonymous) { %>
+          <p>anon</p>
+        <% } else { %>
+          <p><a href="/u/<%= data.author %>" id="idea-card-author"><%= data.author %></a></p>
+        <% } %>
+      </div>
       <div class="idea-card-inside-wrapper display-flex-row">
         <p>category: </p><p id="idea-card-category" class="idea-card-category"><%= data.category %></p>
       </div>
       <div class="idea-card-inside-wrapper display-flex-row">
         <p>tags: </p><p id="idea-card-tags" class="idea-card-tags"><%= Array.isArray(data.tags) ? data.tags.join(', ') : 'No tags' %></p>
       </div>
-      <button id="generate-btn" class="y2k-btn">generate!</button>
+    </div>
+  </div>
+
+  <div id="modal-container-index" class="modal-container">
+    <div class="modal card-modal-index">
+        <h3 id="modal-title">Filters</h3>
+        <form id="tags-filter-form">
+          <div id="tags-filter-form-list">
+          </div>
+            <div class="filter-actions">
+                <button type="button" id="filter-reset" class="btn">Reset</button>
+                <button type="submit" id="filter-apply" class="btn">Apply</button>
+            </div>
+        </form>
     </div>
   </div>
 </section>

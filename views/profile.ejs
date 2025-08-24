@@ -1,11 +1,54 @@
-<div class="card">
-    <h1>User profile</h1>
-    <p><%= data.username %></p>
-    <p>description</p>
-    <button id="artists-btn">artists</button>
-    <button id="writers-btn">writers</button>
+<div class="card-profile">
+    <div class="user-image">
+        <div class="avatar-wrapper">
+            <img src="<%= data.avatar %>" alt="User avatar" class="user-image-avatar">
+            <div class="user-image-edit">
+                <img src="/img/edit-icon.svg" alt="Edit" id="edit-avatar-icon" class="edit-avatar-icon hidden">
+            </div>
+        </div>
+    </div>
+    <div class="card-profile-column">
+        <p class="card-profile-username"><%= data.username %></p>
+        <form class='hidden' id="avatar-form" action="/upload-avatar" method="POST" enctype="multipart/form-data">
+            <input type="file" name="avatar" accept="image/*" required id="avatar-input">
+            <button type="submit">upload new avatar</button>
+        </form>
+        <p id="description" class="card-profile-description"><%= data.description %></p>
+        <button id="description-edit-btn" class="description-edit-btn">edit description</button>
+        <div id="description-edit">
+            <textarea id="description-input" class="hidden" maxlength="50"><%= data.description %></textarea>
+            <button id="description-save-btn" class="hidden">save</button>
+            <p id="description-status" class="hidden"></p>
+        </div>
+    </div>
+</div>
+<div class="ideas-header">
+    <div class="ideas-header-placeholder-1"></div>
     <h2>Submitted ideas:</h2>
-    <div id="ideas-container">
-        
+    <div class="ideas-header-placeholder"></div>
+    <button id="filter-btn"><img src="./img/filter-icon.png" class="ideas-above-filter"></button>
+</div>
+<div id="ideas-container">
+    <% ideas.forEach(idea => { %>
+        <div class="card-idea">
+            <p class="card-idea-idea"><%= idea.idea %></p>
+            <p class="card-idea-idea">category: <%= idea.category %></p>
+            <p class="card-idea-idea">tags: <%= idea.tags.join(', ') %></p>
+            <p class="card-idea-idea">Status: <%= idea.isApproved %></p>
+        </div>
+    <% }) %>
+</div>
+
+<div id="modal-container" class="modal-container">
+    <div class="modal card-modal">
+        <h3 id="modal-title">Filters</h3>
+        <form id="filter-form">
+            <input type="checkbox" name="types" value="artist"> Artists
+            <input type="checkbox" name="types" value="writer"> Writers
+            <div class="filter-actions">
+                <button type="button" id="filter-reset" class="btn">Reset</button>
+                <button type="submit" id="filter-apply" class="btn">Apply</button>
+            </div>
+        </form>
     </div>
 </div>

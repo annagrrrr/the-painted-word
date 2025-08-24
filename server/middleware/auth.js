@@ -19,6 +19,7 @@ const requireAuth = async (req, res, next) => {
 };
 
 const requireAdmin = async (req, res, next) => {
+    console.log("Admin middleware reached");
     const token = req.cookies.token;
     if (!token) return res.status(401).send('you must be logged in!!');
 
@@ -28,6 +29,7 @@ const requireAdmin = async (req, res, next) => {
         if (!user || user.role !== 'admin') {
             return res.status(403).send('admin access only:)');
         }
+        console.log("Admin passed");
         req.user = user;
         next();
     } catch (err) {

@@ -29,6 +29,10 @@ const ideaSchema = new mongoose.Schema({
     type: String,
     default: ''
   },
+  isAnonymous: {
+    type: Boolean,
+    default: false
+  },
   publishedAt: {
     type: Date
   }

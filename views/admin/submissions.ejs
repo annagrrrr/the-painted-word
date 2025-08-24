@@ -1,51 +1,20 @@
 <div class="card">
     <h1>submissions</h1>
-    <p>
+    <button id="artists-btn">artists</button>
+    <button id="writers-btn">writers</button>
+    <div class="ideas-container">
         <% ideas.forEach(idea => { %>
-            <div class="card">
-                <p><%= idea.idea %></p>
-                <p><%= idea.author %></p>
-                <% const date = new Date(idea.createdAt); %>
-                <p>
-                    <%= date.toLocaleString('ru-RU', {
-                        day: '2-digit',
-                        month: '2-digit',
-                        year: '2-digit',
-                        hour: '2-digit',
-                        minute: '2-digit'
-                    }) %>
-                </p>
-                <form action="/submissions/<%= idea._id %>/approve" method="POST">
-                    <button type="submit" class="btn y2k-btn">approve</button>
-                </form>
+            <p><%= idea.idea %></p>
+            <p>category: <%= idea.category %></p>
+            <p>tags: <%= idea.tags.join(', ') %></p>
+            <p>Status: <%= idea.isApproved %></p>
+            <form action="/submissions/<%= idea._id %>/approve" method="POST">
+                <button type="submit" class="btn y2k-btn">approve</button>
+            </form>
 
-                <form action="/submissions/<%= idea._id %>/deny" method="POST">
-                    <button type="submit" class="btn y2k-btn">deny</button>
-                </form>
-            </div>
+            <form action="/submissions/<%= idea._id %>/deny" method="POST">
+                <button type="submit" class="btn y2k-btn">deny</button>
+            </form>
         <% }) %>
-        <% writerIdeas.forEach(idea => { %>
-            <div class="card">
-                <p><%= idea.idea %></p>
-                <p><%= idea.author %></p>
-                <% const date = new Date(idea.createdAt); %>
-                <p>
-                    <%= date.toLocaleString('ru-RU', {
-                        day: '2-digit',
-                        month: '2-digit',
-                        year: '2-digit',
-                        hour: '2-digit',
-                        minute: '2-digit'
-                    }) %>
-                </p>
-                <form action="/submissions/<%= idea._id %>/approve" method="POST">
-                    <button type="submit" class="btn y2k-btn">approve</button>
-                </form>
-
-                <form action="/submissions/<%= idea._id %>/deny" method="POST">
-                    <button type="submit" class="btn y2k-btn">deny</button>
-                </form>
-            </div>
-        <% }) %>
-    </p>
+    </div>
 </div>

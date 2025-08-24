@@ -31,6 +31,14 @@ const userSchema = new mongoose.Schema({
   emailVerificationCode: {
     type: String,
     default: null
+  },
+  description: {
+    type: String,
+    default: ''
+  },
+  avatar: {
+    type: String,
+    default: '/uploads/default-avatar.svg'
   }
 });
 

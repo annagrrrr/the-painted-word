@@ -24,10 +24,12 @@ document.addEventListener("DOMContentLoaded", function () {
                 idea: formData.get("idea"),
                 category: formData.get("category"),
                 type: formData.get("type"),
-                tags: JSON.stringify(parsedTags)
+                tags: JSON.stringify(parsedTags),
+                isAnonymous: formData.get("isAnonymous")
             };
 
             try {
+                console.log("Sending body:", body);
                 const response = await fetch("/submit", {
                     method: "POST",
                     headers: {

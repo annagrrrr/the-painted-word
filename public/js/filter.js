@@ -4,9 +4,12 @@ document.addEventListener('DOMContentLoaded', async function() {
     const writersBtn = document.getElementById('writers-btn');
     const container = document.getElementById('ideas-container');
 
+    if (!artistsBtn || !writersBtn || !container) return;
+    const isSubmissionsPage = window.location.pathname.includes('/submissions');
+    const baseUrl = isSubmissionsPage ? '/filtersubmissions' : '/filter';
     async function filterIdeas (type) {
         try {
-            const response = await fetch(`/profile/filter?type=${type}`);
+            const response = await fetch(`${baseUrl}?type=${type}`);
             const ideas = await response.json();
 
             container.innerHTML = '';
@@ -30,6 +33,7 @@ document.addEventListener('DOMContentLoaded', async function() {
             container.innerHTML = '<p>o_0 some kind of error...</p>';
         }    
     }
+
     artistsBtn.addEventListener('click', () => {
         filterIdeas('artist');
     });
@@ -37,4 +41,5 @@ document.addEventListener('DOMContentLoaded', async function() {
     writersBtn.addEventListener('click', () => {
         filterIdeas('writer');
     });
+
 });

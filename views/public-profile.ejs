@@ -1,0 +1,20 @@
+<div class="card">
+    <h1>User profile</h1>
+    <p><%= data.username %></p>
+    <div class="user-image">
+        <img src="<%= data.avatar %>" alt="User avatar" class="user-image-avatar">
+    </div>
+    <p id="description">description: <%= data.description %></p>
+    <button id="artists-btn">artists</button>
+    <button id="writers-btn">writers</button>
+    <h2>Submitted ideas:</h2>
+    <div id="ideas-container">
+        <% artistIdeas.forEach(idea => { %>
+            <p><%= idea.idea %></p>
+            <p>category: <%= idea.category %></p>
+            <p>tags: <%= idea.tags.join(', ') %></p>
+            <p>Status: <%= idea.isApproved %></p>
+        <% }) %>
+    </div>
+    
+</div>
