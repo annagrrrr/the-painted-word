@@ -13,7 +13,7 @@ const jwtSecret = process.env.JWT_SECRET;
 const connectDB = require('./server/config/db');
 
 const app = express();
-const PORT = 7000 || process.env.PORT;
+const PORT = process.env.PORT || 7000;
 
 app.use(express.static('public'));
 
@@ -47,7 +47,7 @@ app.use(async (req, res, next) => {
     next();
 });
 app.use(session({
-    secret: 'nyan cat',
+    secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: true,
     store: MongoStore.create({
